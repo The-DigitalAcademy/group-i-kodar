@@ -1,0 +1,13 @@
+version: '2' # specify docker-compose version
+
+# Define the services/containers to be run
+services:
+  angular: # name of the first service
+    build: Frontend # specify the directory of the Dockerfile
+    ports:
+      - "4317:4317" # specify port forewarding
+
+  express: #name of the second service
+    build: Backend # specify the directory of the Dockerfile
+    ports:
+      - "4318:4318" #specify ports forwarding

@@ -1,13 +1,35 @@
-version: '2' # specify docker-compose version
-
-# Define the services/containers to be run
+version: '3'
 services:
-  angular: # name of the first service
-    build: Frontend # specify the directory of the Dockerfile
+  # postgres
+  db:
+    image: postgres:13.1
+    environment:
+    - POSTGRES_USER=postgres
+    - POSTGRES_PASSWORD=postgres
     ports:
-      - "4317:4317" # specify port forewarding
+    - 4320:4320
+    container_name: database
+    volumes:
+    - ./db/data:/var/lib/postgresql/data
+    restart: always
+    command: -p 4320
+  # node 
+  nodejs-server:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4318:4318"
+    container_name: node-api
 
-  express: #name of the second service
-    build: Backend # specify the directory of the Dockerfile
+  # Angular  
+  angular-ui:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     ports:
-      - "4318:4318" #specify ports forwarding
+      - "4317:4317"
+    container_name: angular-ui
+    volumes:
+      - ./frontend:/usr/src/app/app-ui
+      - /usr/src/app/app-ui/node_modules

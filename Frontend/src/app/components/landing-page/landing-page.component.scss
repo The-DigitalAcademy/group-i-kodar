@@ -1,0 +1,94 @@
+#landing-page-wrapper {
+  height: 100vh;
+  overflow-y: hidden;
+}
+
+.landing_page {
+  padding-top: 2%;
+  padding-left: 4%;
+}
+
+.text_color {
+  color: #9ca8af;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.btn {
+  height: 50px;
+  width: 130px;
+  color: #9ca8af;
+  padding: 10px;
+  border-radius: 10px;
+  -moz-border-radius: 10px;
+  -webkit-border-radius: 10px;
+  margin: 10px;
+}
+
+#btn-learn{
+  color: black;
+  
+}
+
+#collapsibleNavId {
+  border-color: #24a0ed;
+  color: #9ca8af;
+}
+
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+}
+
+#hero-section > .container-fluid {
+  background: red;
+}
+
+#landing-page-img {
+  padding-right: 4rem;
+  width: 90%;
+}
+
+#btn-learn{
+  align-items: center;
+  justify-content: center;
+  display: flex;
+
+}
+
+@media (max-width: 767px) {
+  #landing-page-img {
+    display: none;
+  }
+
+}
+
+
+#collapsibleNavId {
+  position: relative;
+}
+
+#hero-section {
+  position: relative;
+}
+
+
+@media (min-width: 768px) {
+  #landing-page-img {
+    // padding-right: 4rem;
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 1200px) {
+  #hero-img-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  #landing-page-img {
+    // padding-right: 4rem;
+    width: 100%;
+  }
+}

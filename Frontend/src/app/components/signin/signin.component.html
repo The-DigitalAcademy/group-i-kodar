@@ -21,8 +21,15 @@
 
       <div class="form-group" [formGroup]="formValue">
 
-        <input type="text" id="number" class="input-text" formControlName="phone_number" name="number" placeholder="Enter mobile number">
-        <label for="number" class="label"></label>
+          <div class="input-group">
+
+            <label for="number" class="label"></label>
+
+          <input type="text" id="number" class="input-text" formControlName="phone_number" name="number" placeholder="Enter mobile number">
+          <i class="fa-regular fa-user"></i>
+
+          </div>
+
 
         <input type="password" id="password" class="input-text" formControlName="password" name="password" placeholder="Enter Password">
         <label for="password" class="label"></label>
@@ -35,7 +42,7 @@
     <p>Forgot password?</p>
 
       </div>
-     
+
       <a name="sign-in" id="button" class="btn" role="button" (click)="signIn()">Sign In</a>
 
     <p class="mt-4">New on our platform? <a routerLink="signup" class="create">Create an account</a></p>

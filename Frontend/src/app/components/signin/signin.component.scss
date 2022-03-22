@@ -41,14 +41,58 @@
   display: inline-block;
   background-color: #00B0FF;
   color: #fff;
-  // background-image: linear-gradient(125deg, #fff, rgb(129, 184, 84) );
+  border-radius: 10px;
+  -moz-border-radius: 10px;
+  -webkit-border-radius: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  border-radius: 10%;
   font-size: 16px;
   padding: 8px 16px;
-  width: 200px;
+  width: 100%;
   cursor: pointer;
+}
 
+@media (max-width: 760px) {
+  .svg {
+   width: 50%
+  }
+
+}
+
+@media(min-width:414px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+@media(min-width:375px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: fit-content;
+  }
+}
+@media (max-width: 760px) {
+  .signin-form {
+   width: 50%
+  }
+
+}
+@media(min-width:414px){
+  .contact-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+  }
+}
+@media(min-width:375px){
+  .contact-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 

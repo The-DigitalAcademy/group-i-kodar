@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SignupService } from 'src/app/services/signup.service';
+import { ToastrService } from 'ngx-toastr';
 import { Users } from 'src/app/models/users/users.model';
  
 
@@ -18,7 +19,7 @@ export class SignupComponent implements OnInit {
   errors: any = [];
   errorMsg: any;
 
-  constructor(private formBuilder : FormBuilder, private http : HttpClient, private router: Router, private signupService: SignupService) { }
+  constructor(private formBuilder : FormBuilder, private http : HttpClient, private router: Router, private signupService: SignupService, private toast : ToastrService) { }
 
   get phone() {
     return this.signUpForm.get('phone');
@@ -88,12 +89,13 @@ export class SignupComponent implements OnInit {
       this.signupService.signUp(regObj).subscribe((res) => {
         this.msg = res;
         alert("User "+this.msg.phone+" created.")
+        this.toast.show("User "+this.msg.phone+" created.")
         this.router.navigateByUrl('signin');
           console.log(res)
           alert("Successfully registered")
         })
 
-        alert('success')
+        this.toast.success('success')
 }
 
 // console.log('errors are:', this.errors)

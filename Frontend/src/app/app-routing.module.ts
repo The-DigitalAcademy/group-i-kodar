@@ -4,6 +4,7 @@ import { LandingPageComponent } from './components/landing-page/landing-page.com
 
 
 const routes: Routes = [
+  {path: '',redirectTo:'landing',pathMatch:'full'},
   {path: 'landing',component:LandingPageComponent}
 ];
 

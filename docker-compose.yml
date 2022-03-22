@@ -22,7 +22,7 @@ services:
       - "4318:4318"
     container_name: node-api
 
-  # Angular  
+  # Angular
   angular-ui:
     build:
       context: ./frontend

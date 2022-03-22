@@ -10,7 +10,6 @@ import { HttpClient } from '@angular/common/http';
 })
 export class SigninComponent implements OnInit {
 formValue !: FormGroup;
-signInData = {}
 
   constructor(private formBuilder: FormBuilder, private signinService: SigninService, private http: HttpClient) { }
 
@@ -20,8 +19,16 @@ signInData = {}
       password: ['', Validators.required]
     });
   }
+
 signIn() {
-console.log(this.signInData);
+  const data: any ={
+    phone_number: this.formValue.value.phone_number,
+    password: this.formValue.value.password
+  }
+this.signinService.signIn(data).subscribe(res => {
+  console.log(res);
+
+})
 
 }
 }

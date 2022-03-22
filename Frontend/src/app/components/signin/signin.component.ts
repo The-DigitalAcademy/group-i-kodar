@@ -21,7 +21,7 @@ formValue !: FormGroup;
   }
 
 signIn() {
-  const data: any ={
+  const data: any = {
     phone_number: this.formValue.value.phone_number,
     password: this.formValue.value.password
   }

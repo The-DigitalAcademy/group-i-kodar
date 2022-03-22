@@ -1,0 +1,30 @@
+.content
+{
+  margin-left: 26px;
+}
+
+
+@media (min-width: 576px) {
+  #svg_img {
+    display: block;
+  }
+}
+
+
+@media (max-width: 575.9px){
+  #svg_img{
+    display: none;
+  }
+}
+
+
+@media(max-width:1200px){
+  .img-wrapper{
+    display: flex;
+    align-items: center;
+
+  }
+  #svg_img{
+    width: 100%;
+  }
+}

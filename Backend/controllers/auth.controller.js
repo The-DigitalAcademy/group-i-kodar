@@ -100,7 +100,7 @@ module.exports.authController = {
 
             } catch(error) {
                 console.log(error)
-                res.status(400).json({error: error.message, success: false, user: null})
+                res.json({error: error.message, success: false, user: null})
             }
         
 

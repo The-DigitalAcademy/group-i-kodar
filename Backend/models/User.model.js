@@ -19,12 +19,11 @@ const User = sequelizeConnection.define('user', {
         type: DataTypes.STRING,
         allowNull: false
     },
-
-    account_status: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        defaultValue: 'active'
+    
+    enrolled_courses: {
+        type: DataTypes.ARRAY(DataTypes.JSON)
     }
+   
 })
 
 

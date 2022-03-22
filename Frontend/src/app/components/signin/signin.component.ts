@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { SigninService } from 'src/app/services/signin.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-signin',
@@ -6,10 +9,42 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./signin.component.scss']
 })
 export class SigninComponent implements OnInit {
+formValue !: FormGroup;
+error: string = '';
 
-  constructor() { }
+  constructor(private formBuilder: FormBuilder, private signinService: SigninService, private http: HttpClient) { }
 
   ngOnInit(): void {
+    this.formValue = this.formBuilder.group({
+      phone_number: ['', Validators.required],
+      password: ['', Validators.required]
+    });
   }
 
+
+
+signIn() {
+
+  const data: any ={
+    phone_number: this.formValue.value.phone_number,
+    password: this.formValue.value.password
+  }
+
+  console.log(data)
+
+  this.signinService.signIn(data).subscribe(res => {
+    console.log(res);
+
+    if( res.success == false ){
+      this.error = res.error
+    } else {
+      this.error = ''
+
+      // REDIRECT TO DASHBOARD
+      
+    }
+
+  })
+
+}
 }

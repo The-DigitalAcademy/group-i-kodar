@@ -1,0 +1,58 @@
+
+.svg {
+  background-color: #9CA8AF;
+  border-radius: 3%;
+}
+.form-group {
+  position: relative;
+}
+.contact-form .input-text {
+  display: block;
+  width: 100%;
+  height: 36px;
+  border-width: 0 0 1px 0;
+  border-color: #9CA8AF;
+  line-height: 26px;
+  font-weight: 400;
+  background: none;
+
+}
+.contact-form .input-text:focus {
+  outline: none;
+}
+.contact-form .form-group {
+  position: relative;
+  margin: 32px 0;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  color: #9CA8AF;
+}
+
+.create {
+  text-decoration: none;
+}
+.links a{
+  text-decoration: none;
+}
+.btn {
+  display: inline-block;
+  background-color: #00B0FF;
+  color: #fff;
+  // background-image: linear-gradient(125deg, #fff, rgb(129, 184, 84) );
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 10%;
+  font-size: 16px;
+  padding: 8px 16px;
+  width: 200px;
+  cursor: pointer;
+
+}
+
+.error {
+  color: red;
+  text-align: center;
+}
+

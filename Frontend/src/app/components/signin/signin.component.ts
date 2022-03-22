@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormControl } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { SigninService } from 'src/app/services/signin.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-signin',
@@ -8,14 +10,18 @@ import { FormBuilder, FormGroup, FormControl } from '@angular/forms';
 })
 export class SigninComponent implements OnInit {
 formValue !: FormGroup;
+signInData = {}
 
-  constructor(private formBuilder: FormBuilder) { }
+  constructor(private formBuilder: FormBuilder, private signinService: SigninService, private http: HttpClient) { }
 
   ngOnInit(): void {
     this.formValue = this.formBuilder.group({
-      number: new FormControl(),
-      password: new FormControl()
+      phone_number: ['', Validators.required],
+      password: ['', Validators.required]
     });
   }
+signIn() {
+console.log(this.signInData);
 
+}
 }

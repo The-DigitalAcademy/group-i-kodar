@@ -1,23 +1,11 @@
-# Create image based on the official Node 10 image from dockerhub
-FROM node:8
+FROM node:14-alpine
 
-# Create a directory where our app will be placed
-RUN mkdir -p /app
+WORKDIR  /usr/src/app/app-ui
 
-# Change directory so that our commands run inside this new directory
-WORKDIR /app
+COPY package*.json ./
 
-# Copy dependency definitions
-COPY package.json /app/
+RUN npm install -g @angular/cli @angular-devkit/build-angular && npm install
 
-# Install dependencies
-RUN npm install
-
-# Get all the code needed to run the app
-COPY . /dist/frontend/app/
-
-# Expose the port the app runs in
 EXPOSE 4317
 
-# Serve the app
 CMD ["npm", "start"]

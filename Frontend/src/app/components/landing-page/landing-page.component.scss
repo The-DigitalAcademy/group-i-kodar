@@ -27,21 +27,7 @@
 
 #btn-learn{
   color: black;
-  
-}
-
-#collapsibleNavId {
-  border-color: #24a0ed;
-  color: #9ca8af;
-}
-
-.navbar .container-fluid {
-  display: flex;
-  justify-content: space-between;
-}
-
-#hero-section > .container-fluid {
-  background: red;
+  border-color: #00B0FF;
 }
 
 #landing-page-img {
@@ -54,7 +40,28 @@
   justify-content: center;
   display: flex;
 
+  :hover{
+    color: #FFFFFF;
+    background-color: #00B0FF;
+  }
+
 }
+
+.text-hover:hover{
+  color: #000000;
+  background-color: #00B0FF;
+}
+
+.btn:hover{
+  color: #FFFFFF;
+  background-color: #00B0FF;
+}
+
+#btn-boarder{
+  border-color: #00B0FF;
+
+}
+
 
 @media (max-width: 767px) {
   #landing-page-img {
@@ -92,3 +99,4 @@
     width: 100%;
   }
 }
+

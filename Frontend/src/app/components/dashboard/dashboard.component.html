@@ -1,22 +1,29 @@
 <app-navbar></app-navbar>
-<div class="container-fluid mt-4">
+<div class="container-fluid mt-4"style="margin-left:1rem">
   <h1 style="font-size: 50px; color: black">Select course</h1>
   <p>
     The following technologies are necessary<br />
     for you to start learning Frontend
   </p>
-  <div class="row" style="padding-top: 3%">
+  <div class="row" style="padding-top: 2%">
     <div class="col-sm-6 col-md-6 col-lg-4">
       Self-Placed Courses
-      <!-- HTML CARD -->
-      <div class="row">
-        <div class="col-sm-6 card bg-dark">first card</div>
-        <div class="col-sm-6 card bg-primary">second card</div>
+      <!-- Course CARD -->
+      <div class="row mt-2" id="card_content">
+        <div class=" col-sm-6 card" id="courseCard" *ngFor="let course of courses" style="width: 18rem;">
+          <div>
+            <p>Course</p>
+            <h5 >{{course.Course_Name}}</h5>
+            <h6>{{course.Number_Of_Lessons}}</h6>
+            <div  class="img_card">
+              <img src="{{course. course_img}}" alt="">
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-6 col-lg-8" id="svg_img">
+        <img src="../../../assets/svg/home_page.svg" class="img-fluid" alt="" />
       </div>
     </div>
-    <!-- <div class="col-6 col-lg-8 img-wrapper" id="svg_img"> -->
-    <div class="col-sm-6 col-md-6 col-lg-8" id="svg_img">
-      <img src="../../../assets/svg/home_page.svg" class="img-fluid" alt="" />
-    </div>
   </div>
-</div>

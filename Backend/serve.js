@@ -1,3 +1,4 @@
+require('dotenv').config()
 // Get dependencies
 const express = require('express');
 const cors = require('cors')
@@ -19,9 +20,9 @@ app.use( express.urlencoded({ extended: false }) )
 app.use( cookieParser() )
 
 
-app.get('/', function(req, res) {
-    res.send('Hello, world!');
-})
+// app.get('/', function(req, res) {
+//     res.send('Hello, world!');
+// })
 
 // Get port from environment and store in Express.
 const port = process.env.PORT || 4318;

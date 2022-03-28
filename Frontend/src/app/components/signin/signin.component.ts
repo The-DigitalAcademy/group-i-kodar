@@ -25,10 +25,20 @@ signIn() {
     phone_number: this.formValue.value.phone_number,
     password: this.formValue.value.password
   }
+  console.log(data);
+
 this.signinService.signIn(data).subscribe(res => {
   console.log(res);
 
+    if(res.success == false) {
+      this.error = res.error
+    } else {
+      this.error = ''
+    }
 })
 
 }
+//redirect form to dashboard
+
+
 }

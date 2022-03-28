@@ -91,7 +91,8 @@ export class SignupComponent implements OnInit {
             console.log('response:', res)
             this.toast.show("User "+this.msg.phone+" created.")          
             if( res.success ){
-              this.router.navigateByUrl('landing');
+              localStorage.setItem('token', res.token)
+              this.router.navigateByUrl('dashboard');
               this.toast.success('success')
                } else {
                 this.errorMsg = res.error

@@ -5,15 +5,17 @@ import { SignupComponent } from './components/signup/signup.component';
 import { LandingPageComponent } from './components/landing-page/landing-page.component';
 import { SigninComponent } from './components/signin/signin.component';
 import { UserProfileComponent } from './components/user-profile/user-profile.component';
+import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
   { path: 'signup', component: SignupComponent },
   { path: 'signin', component: SigninComponent},
-  { path: 'dashboard', component: DashboardComponent},
+  { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: '',redirectTo:'landing',pathMatch:'full'},
   {path: 'landing',component:LandingPageComponent},
   {path: 'signin', component: SigninComponent},
-  {path: 'profile', component: UserProfileComponent}
+  {path: 'profile', component: UserProfileComponent, canActivate: [AuthGuard]},
+  {path: '**', redirectTo: 'landing'}
 ];
 
 @NgModule({

@@ -92,7 +92,15 @@ i {
     height: fit-content;
   }
 }
-@media (max-width: 760px) {
+@media(min-width:320px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: fit-content;
+  }
+}
+@media (min-width: 760px) {
   .signin-form {
    width: 50%
   }
@@ -103,7 +111,6 @@ i {
     display: flex;
     align-items: center;
     justify-content: center;
-
   }
   .contact-form .input-text {
     width: 100%;
@@ -115,6 +122,9 @@ i {
     align-items: center;
     justify-content: center;
   }
+  .contact-form .input-text {
+      width: 100%;
+    }
 }
 .error {
   color: red;

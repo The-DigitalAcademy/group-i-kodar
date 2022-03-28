@@ -1,1 +1,38 @@
 /* You can add global styles to this file, and also import other style files */
+@font-face {
+    font-family: 'Manrope', sans-serif;
+    src: url('./assets/fonts/Manrope/Manrope-VariableFont_wght.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-Bold.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-ExtraBold.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-ExtraLight.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-Light.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-Medium.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-Regular.ttf');
+    src: url('./assets/fonts/Manrope/static/Manrope-SemiBold.ttf');
+}
+
+:root {
+    //fonts
+    --font-family: 'Manrope', sans-serif;
+
+    //colors
+    --bg-color: #F3F7F7;
+    --cl-danger: #F78E8E;
+    --cl-success: #5DE4DD;
+    --cl-placeholder: #3A464B;
+    --black-text: #000000;
+    --cl-button: #00B0FF;
+    --cl-container: #9CA8AF;
+}
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+}
+body{
+  background-color: #F3F7F7;
+  font-family: 'Manrope', sans-serif;
+}

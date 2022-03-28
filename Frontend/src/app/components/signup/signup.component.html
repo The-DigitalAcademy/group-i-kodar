@@ -1,0 +1,110 @@
+<div class="container mt-4" id="SignupPage-wrapper">
+    <div class="d-print-block">
+        <div class="contact-form row">
+            <div class="col-md-4 col-lg-6 text-center">
+                <img src="assets/svg/signup.svg" class="svg img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" alt="">
+            </div>
+
+        <div class="col-md-8 col-lg-6 mt-5 ">
+
+            <div class="logo text-center">
+                <img src="assets/svg/logo.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" alt="">
+                <div class="links m-4">
+                    <a routerLink="/signin" class="mr-4">Sign In</a>
+                    <a routerLink="/signup">Sign up</a>
+                </div>
+            </div>
+            
+            <!-- <div class="errors">
+                <p>{{ errorMsg }}</p>
+            </div> -->
+
+            <form [formGroup]="signUpForm" (submit)="onSubmit()">
+
+                <div *ngIf="errorMsg != '' " class="errors text-center">
+                    {{ errorMsg }}
+                </div>
+
+                <!-- PHONE NUMBER  -->
+               <div class="form-group">
+
+                <div class="input-group">
+                    <div class="input-group-addon pl-2 pr-2 d-flex align-items-center">
+                        <span>
+                            <i class="fa fa-user" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <input type="text" id="number" class="input-text form-control" formControlName="phone_number" name="phone_number" placeholder="Enter mobile number" autocomplete="off">
+                   
+                </div>
+
+
+                <p *ngIf="signUpForm.get('phone_number')?.errors?.['minlength']  && (signUpForm.get('phone_number')?.touched || signUpForm.get('phone_number')?.dirty)">
+                    <span class="errors">Phone Number must be at least 10 digits</span>
+                  </p>
+
+                  <p *ngIf="(signUpForm.get('phone_number')?.touched || signUpForm.get('phone_number')?.dirty) && signUpForm.get('phone_number')?.errors?.['required']">
+                      <span class="errors">Phone Number is Required</span>
+                  </p>
+
+                </div>
+
+                <!-- PASSWORD     -->
+
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-addon pl-2 pr-2 d-flex align-items-center">
+                            <span>
+                                <i class="fa fa-lock" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        <input type="password" id="password" class="input-text form-control" formControlName="password" name="password" placeholder="Create Password">
+                    </div>
+                  
+                    <div *ngIf="(signUpForm.get('password')?.touched || signUpForm.get('password')?.dirty) && signUpForm.get('password')?.errors?.['minlength']  ">
+                        <p class="errors">Password must be at least 8 characters</p>
+                    </div>
+  
+                      <div *ngIf="(signUpForm.get('password')?.touched || signUpForm.get('password')?.dirty) && signUpForm.get('password')?.errors?.['required']">
+                          <p class="errors">Password is Required</p>
+                    </div>
+
+                </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group"> 
+                    <div class="input-group">
+                        <div class="input-group-addon pl-2 pr-2 d-flex align-items-center">
+                            <span>
+                                <i class="fa fa-unlock-alt" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                        
+                        <input type="password" id="confirm_password" class="input-text form-control" formControlName="confirm_password" name="confirm_password" placeholder="Confirm Password">
+
+                    </div>
+
+                    <div *ngIf="(signUpForm.get('confirm_password')?.touched || signUpForm.get('confirm_password')?.dirty) && signUpForm.get('confirm_password')?.errors?.['required'] ">
+                        <p class="errors">Password is Required</p>
+                  </div>
+
+                    <div *ngIf="(signUpForm.get('confirm_password')?.touched || signUpForm.get('confirm_password')?.dirty) && signUpForm.get('confirm_password')?.errors?.['confirmPasswordMatch']">
+                        <p class="errors">The Two Passwords Do Not Match</p>
+                    </div>
+  
+                      
+                </div>
+
+                <div class="row m-3"></div> 
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" [disabled]="signUpForm.invalid">Sign up</button>
+                </div>
+
+                <p class="mt-4">Already have an account? <a routerLink="/signin" class="create">Sign In</a></p>
+            </form>
+            <!-- </form> -->
+        </div>
+    </div>
+</div>

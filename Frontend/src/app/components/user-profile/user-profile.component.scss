@@ -81,4 +81,12 @@ i {
     height: fit-content;
   }
 }
+@media(min-width:320px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: fit-content;
+  }
+}
 

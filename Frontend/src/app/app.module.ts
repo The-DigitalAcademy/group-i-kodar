@@ -23,7 +23,7 @@ import { UserProfileComponent } from './components/user-profile/user-profile.com
     DashboardComponent,
     NavbarComponent,
     UserProfileComponent,
-    
+
   ],
   imports: [
     BrowserModule,

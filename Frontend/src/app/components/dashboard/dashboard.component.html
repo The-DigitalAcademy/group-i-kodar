@@ -1,29 +1,34 @@
 <app-navbar></app-navbar>
-<div class="container-fluid mt-4"style="margin-left:1rem">
-  <h1 style="font-size: 50px; color: black">Select course</h1>
-  <p>
-    The following technologies are necessary<br />
-    for you to start learning Frontend
-  </p>
-  <div class="row" style="padding-top: 2%">
-    <div class="col-sm-6 col-md-6 col-lg-4">
-      Self-Placed Courses
-      <!-- Course CARD -->
-      <div class="row mt-2" id="card_content">
-        <div class=" col-sm-6 card" id="courseCard" *ngFor="let course of courses" style="width: 18rem;">
-          <div>
-            <p>Course</p>
-            <h5 >{{course.Course_Name}}</h5>
-            <h6>{{course.Number_Of_Lessons}}</h6>
-            <div  class="img_card">
-              <img src="{{course. course_img}}" alt="">
+<div class="row content">
+  <!-- Left content -->
+  <div class="col-sm-6 col-md-6 col-lg-6 right__padding">
+    <h1>Select course</h1>
+    <p class="content_text">The following technologies are necessary <br>
+      for you to start learning Frontend </p>
+      <!-- cards -->
+      <div class="card__container">
+        <p>Self-Paced Courses</p>
+        <!-- <div class="row row-cols-1 row-cols-md-3 bg-warning"> -->
+        <div class="row">
+          <div class="col-6"  *ngFor="let course of courses">
+            <div class="card mt-4 course__card">
+              <div class="card-body">
+                <h5 class="course__header">Course</h5>
+                <h5 class="card-title">{{course.Course_Name}}</h5>
+                <h5 class="course__header">{{course.Number_Of_Lessons}}</h5>
+                <div class="course__image">
+                  <img src="{{course.course_img}}" alt="">
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        </div>
       </div>
-      <div class="col-sm-6 col-md-6 col-lg-8" id="svg_img">
-        <img src="../../../assets/svg/home_page.svg" class="img-fluid" alt="" />
-      </div>
+  </div>
+  <!-- Right content -->
+  <div class="col-sm-6 col-md-6 col-lg-6 right__padding">
+    <div class="svg__image">
+      <img src="../../../assets/svg/home_page.svg" alt="home_page">
     </div>
   </div>
+</div>

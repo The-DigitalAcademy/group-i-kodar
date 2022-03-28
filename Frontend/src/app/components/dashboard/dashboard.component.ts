@@ -23,7 +23,8 @@ export class DashboardComponent implements OnInit {
       Course_Name: "Learn JavaScript",
       Number_Of_Lessons: "12 Lessons",
       course_img:"../../../assets/svg/vscode-icons_file-type-js-official.svg"
-    } 
+    }
+    
 
   ]
   constructor() { }

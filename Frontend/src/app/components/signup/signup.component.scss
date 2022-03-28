@@ -7,17 +7,30 @@
     position: relative;
   }
 
-  .contact-form .input-text {
-    display: block;
-    width: 100%;
-    height: 36px;
-    border-width: 0 0 1px 0;
-    border-color: #9CA8AF;
-    line-height: 26px;
-    font-weight: 400;
-    background: none;
+  // .contact-form .input-text {
+  //   display: block;
+  //   width: 100%;
+  //   height: 36px;
+  //   border-width: 0 0 1px 0;
+  //   border-color: #9CA8AF;
+  //   line-height: 26px;
+  //   font-weight: 400;
+  //   background: none;
   
+  // }
+
+  .contact-form .input-text {
+    border: none;
+    background-color: transparent;
+    padding-top: 2px;
+    outline: none !important;
+    background: none;
   }
+  
+  .input-group {
+    border-bottom: 1px solid #9CA8AF;
+  }
+
   .contact-form .input-text:focus {
     outline: none;
   }
@@ -42,23 +55,20 @@
     display: inline-block;
     background-color: #00B0FF;
     color: #fff;
-    
-//     letter-spacing: 2px;
-//     text-transform: uppercase;
-//     border-radius: 10%;
-//     font-size: 16px;
-     padding: 8px 16px;
-     width: 200px;
-//     cursor: pointer;
+    padding: 8px 16px;
+    width: 200px;
 }
 
 .fa {
     bottom: 50%;
-    //padding: 10rem auto;
     position: relative;
 }
 
 .errors{
     color: red;
-    text-align: center;
+    // text-align: center;
+}
+
+.input-group-addon .fa {
+  font-size: 25px;
 }

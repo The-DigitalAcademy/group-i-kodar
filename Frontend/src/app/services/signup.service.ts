@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Users } from '../models/users/users.model';
 
 const baseurl = 'http://localhost:4318';
 

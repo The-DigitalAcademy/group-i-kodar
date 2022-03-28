@@ -16,7 +16,7 @@ export class SignupComponent implements OnInit {
   msg:any;
   signUpForm !: FormGroup;
   errors: any = [];
-  errorMsg: any;
+  errorMsg: string = '';
 
   constructor(private formBuilder : FormBuilder, private router: Router, private signupService: SignupService, private toast : ToastrService) { }
 
@@ -31,58 +31,77 @@ export class SignupComponent implements OnInit {
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      phone_number:['', Validators.required],
+      phone_number:['', [Validators.required, Validators.minLength(10)]],
       password:['',[Validators.required,Validators.minLength(8)]],
-      confirm_password: ['', Validators.required]
-    });
+      confirm_password: ['', [Validators.required]]
+    },
+
+    {
+      validator: [this.confirmPasswordMatch('password', 'confirm_password')]
+    }
+
+    
+    );
   }
+
+
+
+  // CONFIRM PASSWORD VALIDATOR
+  confirmPasswordMatch(controlName: string, matchingControlName: string) {
+
+      return (formGroup: FormGroup) => {
+          const control = formGroup.controls[controlName]
+          const matchingControl = formGroup.controls[matchingControlName]
+
+          // SET AN ERROR ON macthingControl if validation fails
+          if( control.value !== matchingControl.value ) {
+            matchingControl.setErrors({ confirmPasswordMatch: true })
+          } else {
+            matchingControl.setErrors(null)
+          }
+
+      }
+
+  }
+
+
+
   
   onSubmit(){
-    console.log(this.signUpForm)
-    
-    //GET ERROR, IF IT EXISTS
-    
 
+    console.log(this.signUpForm);
     console.log('form value', this.signUpForm.value);
 
     const formData = this.signUpForm.value;
 
-    console.log(formData)
+    console.log(formData);
 
+    //Regular expression
     const reg = new RegExp('^[0-9]*$');
-    const isNumbersOnly = reg.test(formData.phone_number)
+    const isNumbersOnly = reg.test(formData.phone_number);
 
-    if( !formData.phone_number || !formData.password || !formData.confirm_password ) {
-      this.errorMsg = 'All fields are required'
-
-      } else if( formData.phone_number.length < 10 ) {
-      this.errorMsg = 'Phone number must be at least 10 digits'
-
-        } else if( !isNumbersOnly ) {
-          this.errorMsg = 'Phone number must consist of only numbers'
-
-        } else if( formData.password.length < 8) {
-        this.errorMsg = "Password must be at least 8 characters"
-
-       } else if ( formData.password !== formData.confirm_password ) {
-          this.errorMsg = "The Two Passwords do not match"
-      } else {
       
-        // THERE ARE NO ERRORS
+        // IF THERE ARE NO ERRORS
+        if(this.signUpForm.valid){
 
-        this.signupService.signUp(formData).subscribe((res) => {
-          this.msg = res;
-          this.toast.show("User "+this.msg.phone+" created.")
-          
-          if( res.success ){
-            this.router.navigateByUrl('landing');
-          }
+          this.signupService.signUp(formData).subscribe((res) => {
+            this.msg = res;
 
-        })
+            
+            console.log('response:', res)
+            this.toast.show("User "+this.msg.phone+" created.")          
+            if( res.success ){
+              this.router.navigateByUrl('landing');
+              this.toast.success('success')
+               } else {
+                this.errorMsg = res.error
+               }
+          })
 
-          this.toast.success('success')
-      }
+        }
+       
+    
+}
 
-  }
 
 }

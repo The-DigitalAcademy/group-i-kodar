@@ -8,4 +8,4 @@ OR
 <!-- to run docker build and docker compose up all in one -->
 Run : docker-compose up -d  
 
-<!-- please install docker and test in your local machine  -->
+<!-- please install docker and test in your local machine -->

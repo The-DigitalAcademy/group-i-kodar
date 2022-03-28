@@ -73,37 +73,40 @@ background: none !important;
 }
 i {
   font-size: 18px;
+  bottom: 50%;
+  position: relative;
 }
+
 //media queries
-@media (max-width: 760px) {
+@media (max-width: 990px) {
   .svg {
-   width: 50%
+   display: none;
   }
 }
 
-@media(min-width:414px){
-  #svg_content{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-}
-@media(min-width:375px){
-  #svg_content{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: fit-content;
-  }
-}
-@media(min-width:320px){
-  #svg_content{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: fit-content;
-  }
-}
+// @media(min-width:414px){
+//   #svg_content{
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//   }
+// }
+// @media(min-width:375px){
+//   #svg_content{
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     height: fit-content;
+//   }
+// }
+// @media(min-width:320px){
+//   #svg_content{
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     height: fit-content;
+//   }
+// }
 @media (min-width: 760px) {
   .signin-form {
    width: 50%
@@ -115,8 +118,9 @@ i {
     display: flex;
     align-items: center;
     justify-content: center;
+    height: fit-content;
   }
-  .contact-form .input-text {
+  .signin-form {
     width: 100%;
   }
 }
@@ -125,6 +129,18 @@ i {
     display: flex;
     align-items: center;
     justify-content: center;
+    height: fit-content;
+  }
+  .contact-form .input-text {
+      width: 100%;
+    }
+}
+@media(min-width:320px){
+  .contact-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: fit-content;
   }
   .contact-form .input-text {
       width: 100%;

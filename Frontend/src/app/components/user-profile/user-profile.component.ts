@@ -19,5 +19,13 @@ export class UserProfileComponent implements OnInit {
       update_password: ['', Validators.required]
     });
   }
+  update() {
+    const data: any = {
+      phone_number: this.formValue.value.phone_number,
+      password: this.formValue.value.password,
+        update_number: this.formValue.value.update_number,
+        update_password: this.formValue.value.update_password
+    }
+  }
 
 }

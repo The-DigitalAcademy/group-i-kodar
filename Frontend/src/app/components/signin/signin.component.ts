@@ -10,6 +10,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class SigninComponent implements OnInit {
 formValue !: FormGroup;
+error: string = '';
 
   constructor(private formBuilder: FormBuilder, private signinService: SigninService, private http: HttpClient) { }
 
@@ -20,25 +21,30 @@ formValue !: FormGroup;
     });
   }
 
+
+
 signIn() {
-  const data: any = {
+
+  const data: any ={
     phone_number: this.formValue.value.phone_number,
     password: this.formValue.value.password
   }
-  console.log(data);
 
-this.signinService.signIn(data).subscribe(res => {
-  console.log(res);
+  console.log(data)
 
-    if(res.success == false) {
+  this.signinService.signIn(data).subscribe(res => {
+    console.log(res);
+
+    if( res.success == false ){
       this.error = res.error
     } else {
       this.error = ''
+
+      // REDIRECT TO DASHBOARD
+
     }
-})
+
+  })
 
 }
-//redirect form to dashboard
-
-
 }

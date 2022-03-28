@@ -98,7 +98,7 @@ module.exports.authController = {
                 // CREATE COOKIE
                 res.cookie('token', token, { httpOnly: true, sameSite: true, maxAge })
 
-                res.status(200).json({error: null, success: true, user})
+                res.status(200).json({error: null, success: true, user, token})
 
             } catch(error) {
                 console.log(error)

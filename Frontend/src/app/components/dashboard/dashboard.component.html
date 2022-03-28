@@ -1,1 +1,34 @@
-<p>dashboard works!</p>
+<app-navbar></app-navbar>
+<div class="row content">
+  <!-- Left content -->
+  <div class="col-sm-6 col-md-6 col-lg-6 right__padding">
+    <h1>Select course</h1>
+    <p class="content_text">The following technologies are necessary <br>
+      for you to start learning Frontend </p>
+      <!-- cards -->
+      <div class="card__container">
+        <p>Self-Paced Courses</p>
+        <!-- <div class="row row-cols-1 row-cols-md-3 bg-warning"> -->
+        <div class="row">
+          <div class="col-6"  *ngFor="let course of courses">
+            <div class="card mt-4 course__card">
+              <div class="card-body">
+                <h5 class="course__header">Course</h5>
+                <h5 class="card-title">{{course.Course_Name}}</h5>
+                <h5 class="course__header">{{course.Number_Of_Lessons}}</h5>
+                <div class="course__image">
+                  <img src="{{course.course_img}}" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+  <!-- Right content -->
+  <div class="col-sm-6 col-md-6 col-lg-6 right__padding">
+    <div class="svg__image">
+      <img src="../../../assets/svg/home_page.svg" alt="home_page">
+    </div>
+  </div>
+</div>

@@ -15,17 +15,17 @@
       padding-right: 5rem;
     }
 
-    .right__padding{
-      padding-right: 6rem;
-    }
+    // .right__padding{
+    //   padding-right: 6rem;
+    // }
 
-   .card__container {
-     margin-top: 3rem;
+  //  .card__container {
+  //    margin-top: 3rem;
 
-     p {
-       margin: 0;
-     }
-   }
+  //    p {
+  //      margin: 0;
+  //    }
+  //  }
   .course__card{
     padding-bottom: 2rem;
     border-radius: 10px;
@@ -52,6 +52,49 @@
    }
 
  }
+
+//  @media screen and (min-width: 580px) and (max-width: 991) {
+//   .image__wrapper {
+//     display: none;
+//   }
+//  }
+
+/* @media(max-width:991){
+  .image__wrapper{
+    // display: none;
+    background-color: red;
+  }
+} */
+
+ @media(max-width:575.9px){
+   .image__wrapper {
+     display: none;
+   }
+   .content {
+     padding-bottom: 1rem;
+   }
+
+   .course__paced {
+     margin: 0;
+     padding-top: 2rem;
+   }
+
+   .content_text {
+     margin: 0;
+   }
+ }
+
+ @media(max-width:1200px){
+   .img-wrapper{
+     display: flex;
+     align-items: center;
+     justify-content: center;
+   }
+   .svg__image{
+     width: 100%;
+   }
+ }
+
 
 
 

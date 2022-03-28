@@ -1,3 +1,4 @@
+
 .svg {
     background-color: #9CA8AF;
     border-radius: 3%;
@@ -16,7 +17,6 @@
   //   line-height: 26px;
   //   font-weight: 400;
   //   background: none;
-  
   // }
 
   .contact-form .input-text {
@@ -34,6 +34,11 @@
   .contact-form .input-text:focus {
     outline: none;
   }
+
+  .input-group:focus{
+    outline: none;
+  }
+
   .contact-form .form-group {
     position: relative;
     margin: 32px 0;
@@ -69,6 +74,77 @@
     // text-align: center;
 }
 
+.input-group i {
+  position: absolute;
+  left: -20px;
+  top: -4px;
+  padding: 10px 9px;
+}
+i {
+  font-size: 18px;
+}
+
 .input-group-addon .fa {
   font-size: 25px;
+}
+
+@media (max-width: 760px) {
+  .svg {
+   width: 50%;
+
+   justify-content: center;
+  }
+
+}
+
+@media(min-width:414px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media(min-width:375px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: fit-content;
+  }
+}
+
+@media(min-width:250px){
+  #svg_content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: fit-content;
+  }
+}
+@media (max-width: 760px) {
+  .signup-form {
+   width: 50%
+  }
+
+}
+
+@media(min-width:414px){
+  .contact-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+  }
+  .contact-form .input-text {
+    width: 100%;
+  }
+}
+
+@media(min-width:375px){
+  .contact-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }

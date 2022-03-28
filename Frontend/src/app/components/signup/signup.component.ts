@@ -33,7 +33,7 @@ export class SignupComponent implements OnInit {
     this.signUpForm = this.formBuilder.group({
       phone_number:['', [Validators.required, Validators.minLength(10)]],
       password:['',[Validators.required,Validators.minLength(8)]],
-      confirm_password: ['', [Validators.required]]
+      confirm_password: ['', [Validators.required,Validators.minLength(8)]]
     },
 
     {
@@ -43,8 +43,6 @@ export class SignupComponent implements OnInit {
     
     );
   }
-
-
 
   // CONFIRM PASSWORD VALIDATOR
   confirmPasswordMatch(controlName: string, matchingControlName: string) {
@@ -64,9 +62,6 @@ export class SignupComponent implements OnInit {
 
   }
 
-
-
-  
   onSubmit(){
 
     console.log(this.signUpForm);

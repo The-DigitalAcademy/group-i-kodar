@@ -8,6 +8,7 @@ import { UserProfileComponent } from './components/user-profile/user-profile.com
 import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
+  { path: '',redirectTo:'landing',pathMatch:'full'},
   { path: 'signup', component: SignupComponent },
   { path: 'signin', component: SigninComponent},
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},

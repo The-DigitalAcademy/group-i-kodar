@@ -12,11 +12,11 @@
     <div class="signin-form col-lg-6 mt-5 ">
 
       <div class="logo text-center">
-      <img src="assets/svg/logo.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" alt="">
-<div class="links m-4">
-      <a routerLink="/signin" class="mr-4">Sign In</a>
-      <a routerLink="/signup">Sign up</a>
-    </div>
+          <img src="assets/svg/logo.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" alt="">
+        <div class="links m-4">
+          <a routerLink="/signin" class="mr-4">Sign In</a>
+          <a routerLink="/signup">Sign up</a>
+       </div>
     </div>
 
     <div class="error" *ngIf="error != '' ">
@@ -25,7 +25,7 @@
 
       <div class="form-group" [formGroup]="formValue">
 
-          <div class="input-group">
+          <!-- <div class="input-group">
 
             <label for="number" class="label"></label>
 
@@ -40,12 +40,51 @@
 
         <i class="fa fa-lock" aria-hidden="true"></i>
       </div>
-        <div class="row m-3">
+        <div class="row m-3"> -->
 
+
+<!-- 
             <input type="checkbox" class="form-check-input" id="exampleCheck1">
     <label class="form-check-label" for="exampleCheck1">Remember Me</label>
 
-    <p routerLink="/forgot">Forgot password?</p>
+    <p routerLink="/forgot">Forgot password?</p> -->
+
+    <div *ngIf="error != '' " class="errors text-center">
+      {{ error }}
+  </div>
+
+  <!-- PHONE NUMBER  -->
+ <div class="form-group">
+
+  <div class="input-group">
+      <div class="input-group-addon pl-2 pr-2 d-flex align-items-center">
+          <span>
+              <i class="fa fa-user" aria-hidden="true"></i>
+          </span>
+      </div>
+      <input type="text" id="number" class="input-text form-control" formControlName="phone_number" name="phone_number" placeholder="Enter mobile number" autocomplete="off">
+     
+  </div>
+
+
+  
+
+  </div>
+
+  <!-- PASSWORD     -->
+
+  <div class="form-group">
+      <div class="input-group">
+          <div class="input-group-addon pl-2 pr-2 d-flex align-items-center">
+              <span>
+                  <i class="fa fa-lock" aria-hidden="true"></i>
+              </span>
+          </div>
+          <input type="password" id="password" class="input-text form-control" formControlName="password" name="password" placeholder="Create Password">
+      </div>
+
+  </div>
+
 
       </div>
 
@@ -57,7 +96,6 @@
     </div>
 
     </div>
-  </div>
   </div>
 
 

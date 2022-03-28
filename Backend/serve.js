@@ -15,6 +15,13 @@ app.use( express.json() )
 
 // SERVE POST FORM REQUESTS
 app.use( express.urlencoded({ extended: false }) )
+<<<<<<< HEAD
+=======
+
+// COOKIE PARSER MIDDLEWARE
+app.use( cookieParser() )
+
+>>>>>>> d3d690ab70384275b09d87c4017f518783ae13db
 
 // COOKIE PARSER MIDDLEWARE
 app.use( cookieParser() )

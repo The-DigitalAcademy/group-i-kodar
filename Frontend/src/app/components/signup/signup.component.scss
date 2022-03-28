@@ -31,7 +31,7 @@
 
   .contact-form .form-group {
     position: relative;
-    margin: 32px 0;
+    margin: 32px;
   }
   .row {
     display: flex;
@@ -133,7 +133,7 @@ i {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: fit-content;
+   // height: fit-content;
   }
   .contact-form .input-text {
     width: 100%;
@@ -145,7 +145,7 @@ i {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: fit-content;
+    //height: fit-content;
   }
   .contact-form .input-text {
     width: 100%;

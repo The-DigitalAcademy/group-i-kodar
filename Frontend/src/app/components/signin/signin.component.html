@@ -12,11 +12,11 @@
     <div class="signin-form col-lg-6 mt-5 ">
 
       <div class="logo text-center">
-      <img src="assets/svg/logo.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" alt="">
-<div class="links mt-4">
-      <a href="" class="mr-4">Sign In</a>
-      <a href="">Sign up</a>
-    </div>
+          <img src="assets/svg/logo.svg" class="img-fluid ${3|rounded-top,rounded-right,rounded-bottom,rounded-left,rounded-circle,|}" alt="">
+        <div class="links m-4">
+          <a routerLink="/signin" class="mr-4">Sign In</a>
+          <a routerLink="/signup">Sign up</a>
+       </div>
     </div>
 
     <div class="error" *ngIf="error != '' ">
@@ -42,22 +42,26 @@
       </div>
         <div class="row m-3">
 
-            <input type="checkbox" class="form-check-input" id="exampleCheck1">
-    <label class="form-check-label" for="exampleCheck1">Remember Me</label>
+          <input type="checkbox" class="form-check-input" id="exampleCheck1">
+          <label class="form-check-label" for="exampleCheck1">Remember Me</label>
 
-    <p routerLink="/forgot">Forgot password?</p>
+          <p routerLink="/forgot">Forgot password?</p>
+
+
+    <div *ngIf="error != '' " class="errors text-center">
+      {{ error }}
+  </div>
 
       </div>
 
       <a name="sign-in" id="button" class="btn" role="button" (click)="signIn()">Sign In</a>
 
-    <p class="mt-4">New on our platform? <a routerLink="signup" class="create">Create an account</a></p>
+    <p class="mt-4">New on our platform? <a routerLink="/signup" class="create">Create an account</a></p>
     </div>
 
     </div>
 
     </div>
-  </div>
   </div>
 
 

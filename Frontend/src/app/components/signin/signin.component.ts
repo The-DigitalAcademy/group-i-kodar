@@ -39,6 +39,8 @@ signIn() {
     } else {
       this.error = ''
 
+      localStorage.setItem('token', res.token)
+
       // REDIRECT TO DASHBOARD
       this.router.navigate(['/dashboard']);
     }

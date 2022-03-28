@@ -16,4 +16,4 @@ RUN npm install
 COPY . .
 
 EXPOSE 4318
-CMD [ "node", "server.js" ]
+CMD [ "node", "serve.js" ]

@@ -1,10 +1,14 @@
-FROM node:14-alpine
+FROM node:17-alpine
 
-WORKDIR  /usr/src/app/app-ui
+RUN mkdir -p /app
 
-COPY package*.json ./
+WORKDIR  /app
 
-RUN npm install -g @angular/cli @angular-devkit/build-angular && npm install
+COPY package*.json /app/
+
+RUN npm install
+
+COPY . /app/
 
 EXPOSE 4317
 

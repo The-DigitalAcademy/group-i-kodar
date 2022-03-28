@@ -11,6 +11,7 @@ import { HttpClientModule} from "@angular/common/http";
 import { ReactiveFormsModule } from '@angular/forms';
 import { ToastrModule } from 'ngx-toastr';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { UserProfileComponent } from './components/user-profile/user-profile.component';
 
 
 @NgModule({
@@ -20,7 +21,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     SigninComponent,
     LandingPageComponent,
     DashboardComponent,
-    NavbarComponent
+    NavbarComponent,
+    UserProfileComponent,
     
   ],
   imports: [

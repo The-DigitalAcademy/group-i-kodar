@@ -31,26 +31,56 @@ export class SignupComponent implements OnInit {
 
   ngOnInit(): void {
     this.signUpForm = this.formBuilder.group({
-      phone_number:['', Validators.required],
+      phone_number:['', [Validators.required, Validators.minLength(10)]],
       password:['',[Validators.required,Validators.minLength(8)]],
-      confirm_password: ['', Validators.required]
-    });
+      confirm_password: ['', [Validators.required]]
+    },
+
+    {
+      validator: [this.confirmPasswordMatch('password', 'confirm_password')]
+    }
+
+    
+    );
   }
+
+
+
+  // CONFIRM PASSWORD VALIDATOR
+  confirmPasswordMatch(controlName: string, matchingControlName: string) {
+
+      return (formGroup: FormGroup) => {
+          const control = formGroup.controls[controlName]
+          const matchingControl = formGroup.controls[matchingControlName]
+
+          // SET AN ERROR ON macthingControl if validation fails
+          if( control.value !== matchingControl.value ) {
+            matchingControl.setErrors({ confirmPasswordMatch: true })
+          } else {
+            matchingControl.setErrors(null)
+          }
+
+      }
+
+  }
+
+
+
   
   onSubmit(){
-    console.log(this.signUpForm)
-    
-    //GET ERROR, IF IT EXISTS
-    
 
+    console.log(this.signUpForm);
     console.log('form value', this.signUpForm.value);
 
     const formData = this.signUpForm.value;
 
-    console.log(formData)
+    console.log(formData);
 
+    //Regular expression
     const reg = new RegExp('^[0-9]*$');
-    const isNumbersOnly = reg.test(formData.phone_number)
+    const isNumbersOnly = reg.test(formData.phone_number);
+
+    //GET ERROR, IF IT EXISTS
 
     if( !formData.phone_number || !formData.password || !formData.confirm_password ) {
       // this.errors.push("All fields are required")
@@ -74,21 +104,13 @@ export class SignupComponent implements OnInit {
       } else {
       
         // THERE ARE NO ERRORS
-        var regObj = {
-          phone: "",
-          password:""
-        } 
-    
-        regObj.phone = formData.phone;
-        regObj.password = formData.password;
-
-        this.signupService.signUp(regObj).subscribe((res) => {
+        this.signupService.signUp(formData).subscribe((res) => {
           this.msg = res;
           alert("User "+this.msg.phone+" created.")
           this.toast.show("User "+this.msg.phone+" created.")
           this.router.navigateByUrl('signin');
             console.log(res)
-            alert("Successfully registered")
+            this.toast.show("Successfully registered")
           })
 
           this.toast.success('success')

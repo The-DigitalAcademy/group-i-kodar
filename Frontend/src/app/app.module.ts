@@ -19,7 +19,7 @@ import { ToastrModule } from 'ngx-toastr';
     SigninComponent,
     LandingPageComponent,
     DashboardComponent,
-    NavbarComponent,
+    NavbarComponent
     
   ],
   imports: [

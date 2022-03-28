@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Users } from '../models/users/users.model';
 
 const baseurl = 'http://0.0.0.0:4318/auth/register';
 
@@ -12,7 +13,7 @@ export class SignupService {
 
   constructor(private http: HttpClient) { }
 
-  register(mobileNumber: string, password: string): Observable<any> {
+  register(mobileNumber: string, password: string): Observable<Users> {
     return this.http.post(baseurl + 'signup', {
       mobileNumber,
       password
@@ -20,7 +21,8 @@ export class SignupService {
   }
 
   signUp(registerObj:any){
-    this.http.post(baseurl+'/auth/register',registerObj).subscribe((res) =>{
+    this.http.post(baseurl+'/auth/register',registerObj)
+      .subscribe((res) =>{
       console.log(res);
     })
      return this.http.post(baseurl+'/auth/register',registerObj);

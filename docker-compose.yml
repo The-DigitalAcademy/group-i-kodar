@@ -21,7 +21,6 @@ services:
     ports:
       - "4318:4318"
     container_name: node-api
-
   # Angular  
   angular-ui:
     build:

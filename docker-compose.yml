@@ -1,18 +1,5 @@
 version: '3'
 services:
-  # postgres
-  db:
-    image: postgres:13.1
-    environment:
-    - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=postgres
-    ports:
-    - 4320:4320
-    container_name: database
-    volumes:
-    - ./db/data:/var/lib/postgresql/data
-    
-    command: -p 4320
   # node 
   nodejs-server:
     build:
@@ -29,6 +16,3 @@ services:
     ports:
       - "4317:4317"
     container_name: angular-ui
-    volumes:
-      - ./frontend:/usr/src/app/app-ui
-      - /usr/src/app/app-ui/node_modules

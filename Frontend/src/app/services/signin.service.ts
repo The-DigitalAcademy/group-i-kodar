@@ -1,16 +1,19 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import { map } from 'rxjs';
+import { environment } from '../../environments/environment';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class SigninService {
 
+  //this bring the url from the environment variables
+  baseurl:string  = environment.BASEURL;
   constructor(private http: HttpClient) { }
 
   signIn(data: any) {
-    return this.http.post<any>('http://localhost:4318/auth/login', data, {
+    return this.http.post<any>(`${this.baseurl}/auth/login`, data, {
       withCredentials: true
     })
   }

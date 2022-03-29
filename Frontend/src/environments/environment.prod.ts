@@ -1,3 +1,6 @@
+const baseUrl = 'https://api.koder.thedigitalacademy.co.za'
+
 export const environment = {
-  production: true
+  production: true,
+  BASEURL : baseUrl
 };

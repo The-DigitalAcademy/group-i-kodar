@@ -5,7 +5,7 @@ const sequelizeConnection = new Sequelize('koder',
                                            'jali',
                                            'password123',
                                            {
-                                               host: '129.232.211.166',
+                                               host: '127.0.0.1',
                                                port: '5432',
                                                dialect: 'postgres'
                                            })
